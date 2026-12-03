@@ -1,0 +1,16 @@
+class Solution:
+    def simplifyPath(self, path: str) -> str:
+        curr = path.split('/')
+
+        stack = []
+
+        for token in curr:
+            if token == '' or token == '.':
+                continue
+            if token == '..':
+                if stack:
+                    stack.pop()
+            else:
+                stack.append(token)
+        
+        return "/" + "/".join(stack)
